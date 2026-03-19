@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HM Associates Payment</title>
+</head>
+<body style="font-family: Arial; text-align:center; padding:50px;">
+
+  <h2>HM Associates Payment Gateway</h2>
+  <p id="details"></p>
+
+  <input type="text" placeholder="Enter UTR Number" style="padding:10px;" /><br><br>
+
+  <button onclick="alert('Payment Submitted')" style="padding:10px 20px;">
+    Submit
+  </button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const amount = params.get('amntInput');
+    const name = params.get('nameInput');
+    const vpa = params.get('vpaInput');
+
+    document.getElementById('details').innerHTML =
+      `Pay ₹${amount} to ${name} (${vpa})`;
+  </script>
+
+</body>
+</html>
